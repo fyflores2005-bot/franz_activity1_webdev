@@ -9,12 +9,20 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    
+       {% if is_granted ('ROLE_ADMIN') %}
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Franzhart/activity_/src/Controller/DashboardController.php</code></li>
-        <li>Your template at <code>C:/Users/Franzhart/activity_/templates/dashboard/index.html.twig</code></li>
-    </ul>
+    <p>You are logged in as ADMIN.You have full access.</p>
+
+    {% endif %}
+
+    {% if is_granted ('ROLE_USER') %}
+
+    <p>You are logged in as USER.You have limited access.</p>
+        
+    {% endif %}
+
+
+    
 </div>
 {% endblock %}
